@@ -1,0 +1,21 @@
+@startuml
+rectangle "IndexedDB" as idb
+rectangle "LocalStorage" as ls
+
+rectangle "snapshots" as snapshots {
+  note right: id (PK, auto)\ndata (JSON)\ntimestamp\ntype
+}
+
+rectangle "writingBoardImgs" as wb {
+  note right: id (PK)\ndataUrl\nwidth\nheight\ntimestamp
+}
+
+rectangle "Config" as config {
+  note right: discardedDB\npreferences\nlastWorkspace\nuiLanguage
+}
+
+idb --> snapshots
+idb --> wb
+ls --> config
+
+@enduml

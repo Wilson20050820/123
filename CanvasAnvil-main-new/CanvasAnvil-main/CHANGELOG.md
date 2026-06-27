@@ -1,0 +1,120 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on Keep a Changelog, and the project aims to follow Semantic Versioning.
+
+## [2.1.0] - 2026-04-25
+
+### Added
+
+- Added a standalone deployment path for `pptist-lab`, allowing the PPT editor to run as an independent service alongside the main CanvasAnvil app.
+- Added deployment documentation for the dual-service setup, covering the main application port and the dedicated PPT editor port.
+
+### Changed
+
+- Updated the CanvasAnvil portal interface with a refreshed entry experience and clearer product navigation.
+- Standardized the deployment ports around the main CanvasAnvil app and the standalone PPT editor service.
+- Updated and synchronized the online access URL to `https://canvasanvil.codingfgd.asia`.
+- Updated the PPT editor embedding flow so production deployments behind domain and HTTPS reverse proxy can resolve the correct parent window origin.
+
+### Fixed
+
+- Fixed production PPT editor embedding issues caused by mismatched `postMessage` origins when the main app is served from HTTPS default port and the PPT editor is served from a dedicated HTTPS port.
+
+## [2.0.0] - 2026-04-22
+
+### Added
+
+- Added three new canvases: `Poster`, `Infographic`, and `Product`.
+- Embedded `pptist-lab` directly inside the PPT workspace for editable PPT authoring.
+- Added a staged editable PPT review flow with automatic text-box detection, manual box correction, text extraction, and per-slide re-extraction.
+- Added local skill definitions for `Flow`, `CAD`, `PPT`, `Poster`, `Infographic`, and `Product` workflows under `skill/`.
+- Added configurable image-provider support for image-generation skills via `config/image-provider.json`, covering the supported built-in providers.
+- Added script-backed skill workflows for image generation, diagram export, CAD output bundling, PPT template generation, slide image rendering, PDF export, and image-based PPT export.
+
+### Changed
+
+- Promoted the release version from `1.0.2` to the next major release, `2.0.0`.
+- Expanded CanvasAnvil from `Flow | CAD | PPT` to `Flow | CAD | PPT | Poster | Infographic | Product`.
+- Updated editable PPT export to separate `text box review`, `text extraction`, and `start editing`.
+- Kept both the original slide image and the derived `textless background` version available during review.
+- Improved extracted text mapping so the embedded PPT editor keeps more of the original size, color, weight, spacing, alignment, and line-height.
+- Reduced repository documentation to English and Simplified Chinese only.
+- Standardized skill prompts and `SKILL.md` files around English instructions while keeping UI-language-specific output labels where needed.
+- Simplified the PPT skill export scope to `PDF` and image-based `PPT` deliverables.
+- Updated the CAD skill BOM output contract to produce `cad_bom.csv` instead of `cad_bom.json`.
+- Updated the Flow skill bundle workflow to skip standalone HTML preview generation by default.
+
+### Fixed
+
+- Fixed editable PPT export popup blocking by switching to an embedded editor flow.
+- Fixed oversized editable-export bootstrap payloads that previously overflowed browser storage.
+- Fixed review-mode state issues around text-box preparation, extraction progress, per-slide re-extraction visibility, and version switching.
+
+## [1.0.2] - 2026-04-15
+
+### Changed
+
+- Promoted the release version from `1.0.1` to `1.0.2`.
+- Switched PPT creation and in-editor iteration to an image-first workflow that regenerates slide images directly.
+- Split PPT export into `PDF`, image-based `PPT`, and `editable PPTX`, with OCR and text refill deferred to editable export only.
+- Refreshed the localized README files to reflect the new PPT workflow and current release version.
+
+### Fixed
+
+- Persisted uploaded PPT templates and hidden preset-template preferences through IndexedDB-backed local storage.
+
+## [1.0.1] - 2026-03-24
+
+### Changed
+
+- Promoted the release version from `1.0.0` to the patch release `1.0.1`.
+
+### Fixed
+
+- Moved oversized PPT workspace image persistence from `localStorage` to IndexedDB-backed storage to prevent refresh-time data loss.
+- Fixed PPT workspace restore order so lightweight snapshots no longer override the latest persisted image state.
+- Ensured PPT imported, edited, and generated slide images are converted to persistable URLs before being written into workspace state.
+- Moved CAD analysis and render image persistence to IndexedDB-backed storage with lightweight local snapshots for better refresh stability.
+- Prevented CAD render/analysis images from being dropped by temporary loading placeholders unless the user explicitly clears the workspace.
+
+## [1.0.0] - 2026-03-17
+
+### Added
+
+- Local PPT AI proxy route at `/api/ppt-ai` for browser-safe PPT chat, vision, and image workflows.
+- Major PPT release notes and release-version upgrade to `v1.0.0`.
+- Support for text editing workflows on PPT slides exported from NotebookLM.
+
+### Changed
+
+- Promoted the project from `0.1.2` to the first major usable release, `1.0.0`.
+- Refined PPT editing workflows to better support real-world slide refinement and text updates on existing decks.
+- PPT image uploads no longer inject raw base64 image payloads into chat text prompts.
+- PPT image generation and edit requests now use a local proxy path instead of direct browser-to-provider requests.
+- PPT image-reference handling now limits reference count, compresses large image inputs, and retries with a reduced reference set on failure.
+- PPT edit routing now treats uploaded images as optional materials unless the user explicitly asks to use them.
+- Improved PPT error handling for oversized requests, bad payloads, and provider/API failures.
+
+### Fixed
+
+- Resolved multiple garbled-text issues in the PPT workspace source.
+- Fixed local storage overflow issues caused by oversized PPT chat history payloads.
+- Reduced browser-side CORS failure exposure in PPT image workflows by routing through the local proxy.
+
+## [0.1.2] - 2026-03-06
+
+### Changed
+
+- CAD workflow now supports an analysis-first entry: requirement/planning -> analysis images -> 2D editing.
+- CAD 2D generation (`cad_svg_agent`) now consumes the two analysis images as visual references when available.
+- CAD analysis image agents now accept language as an explicit prompt variable and follow UI language settings.
+
+## [0.1.0] - 2026-02-19
+
+### Added
+
+- First open-source release.
+- Flow/CAD/PPT canvases with chat-driven generation and iterative edits.
+- Docker/Compose deployment support and Nginx reverse proxy configuration.

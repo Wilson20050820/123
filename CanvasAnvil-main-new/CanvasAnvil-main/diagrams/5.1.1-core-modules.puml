@@ -1,0 +1,9 @@
+@startuml
+node "Presentation"
+node "Application"
+node "Domain"
+node "Infrastructure"
+Presentation --> Application
+Application --> Domain
+Domain --> Infrastructure
+@enduml

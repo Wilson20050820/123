@@ -1,0 +1,42 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam componentStyle uml2
+skinparam packageStyle rectangle
+
+rectangle "客户端浏览器" as client {
+    component "Portal Page" as portal
+    component "Workspace Router" as router
+    
+    rectangle "工作空间" as workspaces {
+        component "PPT" as ppt
+        component "CAD" as cad
+        component "Flow" as flow
+    }
+}
+
+rectangle "服务器层" as server {
+    component "Vite Dev Server" as vite
+    rectangle "Local API Plugin" as apiPlugin {
+        note left
+/api/chat
+/api/ppt-ai
+/api/config
+/api/log-*
+        end note
+    }
+    component "AI Gateway Service" as gateway
+}
+
+cloud "AI Services" as aiServices
+
+portal --> router
+router --> ppt
+router --> cad
+router --> flow
+
+ppt --> vite
+vite --> apiPlugin
+apiPlugin --> gateway
+gateway --> aiServices
+
+@enduml

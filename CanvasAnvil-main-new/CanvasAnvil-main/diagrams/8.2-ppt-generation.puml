@@ -1,0 +1,26 @@
+@startuml PPT_Generation
+
+start
+:Input Topic;
+if (Mode?) then (Idea)
+  :AI Generate Outline;
+elseif (Outline) then
+  :Edit Outline;
+elseif (Beautify) then
+  :Upload PPT;
+  :AI Beautify;
+else (Image)
+  :Upload PDF;
+  :Extract Images;
+endif
+:Show Slides;
+if (Action?) then (Images)
+  :AI Generate Images;
+elseif (Edit) then
+  :Modify Content;
+else (Export)
+  :Export File;
+endif
+stop
+
+@enduml

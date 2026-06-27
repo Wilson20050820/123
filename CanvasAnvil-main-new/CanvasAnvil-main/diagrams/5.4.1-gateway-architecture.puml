@@ -1,0 +1,14 @@
+@startuml
+rectangle G
+rectangle R
+rectangle A
+rectangle N
+cloud O
+cloud An
+cloud Go
+R --> A
+A --> N
+R --> O
+R --> An
+R --> Go
+@enduml

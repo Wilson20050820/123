@@ -1,0 +1,43 @@
+@startuml Package_Diagram
+
+skinparam backgroundColor #FEFEFE
+skinparam handwritten false
+
+package "CanvasAnvil" as Root {
+  package "Workspaces" as Workspaces {
+    package "Flow" as Flow
+    package "CAD" as CAD
+    package "PPT" as PPT
+    package "Poster" as Poster
+    package "Infographic" as Info
+    package "Product" as Product
+  }
+  
+  package "Shared" as Shared {
+    package "Components"
+    package "Hooks"
+    package "Types"
+    package "Utils"
+  }
+  
+  package "Lib" as Lib {
+    package "AI Client"
+    package "PPT Service"
+    package "PDF Utils"
+    package "AI Gateway"
+  }
+  
+  package "Server" as Server {
+    package "Routes"
+    package "Middleware"
+  }
+  
+  package "Store" as Store
+}
+
+Workspaces --> Shared
+Workspaces --> Lib
+Server --> Lib
+Store --> Shared
+
+@enduml

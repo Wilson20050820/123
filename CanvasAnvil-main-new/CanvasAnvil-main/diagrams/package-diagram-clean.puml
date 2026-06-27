@@ -1,0 +1,40 @@
+@startuml
+skinparam backgroundColor #FEFEFE
+skinparam packageStyle rectangle
+
+package "CanvasAnvil" {
+    package "Store" as store {
+    }
+    
+    package "Shared" as shared {
+        package "Components" as components { }
+        package "Hooks" as hooks { }
+        package "Types" as types { }
+        package "Utils" as utils { }
+    }
+    
+    package "Server" as server {
+        package "Middleware" as middleware { }
+        package "Routes" as routes { }
+    }
+    
+    package "Workspaces" as workspaces {
+        package "PPT" as ppt { }
+        package "Flow" as flow { }
+        package "CAD" as cad { }
+    }
+    
+    package "Lib" as lib {
+        package "AI Client" as aiClient { }
+        package "PPT Service" as pptService { }
+        package "PDF Utils" as pdfUtils { }
+        package "AI Gateway" as aiGateway { }
+    }
+}
+
+store --> workspaces
+shared --> workspaces
+server --> workspaces
+lib --> workspaces
+
+@enduml

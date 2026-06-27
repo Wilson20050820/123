@@ -1,0 +1,53 @@
+@startuml Image_to_PPT_Sequence
+
+actor User
+participant UI as "PPT工作空间"
+participant Service as "PPT服务"
+participant Parser as "PDF解析器"
+participant Vision as "视觉API"
+participant Exporter as "PPT导出器"
+
+== 上传转化流程 ==
+User -> UI: 选择PDF文件
+User -> UI: 点击"开始转化"
+activate UI
+UI -> Parser: extractImageDeckPages(file)
+activate Parser
+Parser --> UI: 返回页面图片列表
+deactivate Parser
+UI -> Service: createImageTransformSlideVersion(slide, imageUrl)
+activate Service
+Service --> UI: 幻灯片创建完成
+deactivate Service
+UI -> User: 展示转化结果
+deactivate UI
+
+== 文本提取流程 ==
+User -> UI: 点击"提取文本"
+activate UI
+UI -> Service: extractSlideTextBlocks(page, imageUrl)
+activate Service
+Service -> Vision: generateVisionChatMessage(prompt, imageUrl)
+activate Vision
+Vision --> Service: 返回文本块JSON
+deactivate Vision
+Service --> UI: 返回PptTextBlock[]
+deactivate Service
+UI -> User: 展示文本框位置
+deactivate UI
+
+== 导出流程 ==
+User -> UI: 点击"导出可编辑PPTX"
+activate UI
+UI -> Exporter: buildEditableExportPage(slide)
+activate Exporter
+Exporter --> UI: 返回可编辑页面数据
+deactivate Exporter
+UI -> Exporter: exportPptx(pages)
+activate Exporter
+Exporter --> UI: 返回PPTX文件
+deactivate Exporter
+UI -> User: 下载文件
+deactivate UI
+
+@enduml

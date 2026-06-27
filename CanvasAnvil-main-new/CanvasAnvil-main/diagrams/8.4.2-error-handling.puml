@@ -1,0 +1,18 @@
+@startuml Error_Handling
+
+start
+:Execute;
+if (Success?) then (Yes)
+  :Complete;
+else (No)
+  if (Type?) then (Network)
+    :Retry;
+  elseif (Auth) then
+    :Redirect;
+  else
+    :Show Error;
+  endif
+endif
+stop
+
+@enduml

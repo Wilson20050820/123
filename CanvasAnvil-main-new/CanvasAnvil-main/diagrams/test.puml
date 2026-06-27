@@ -1,0 +1,9 @@
+@startuml
+actor User
+participant A
+participant B
+User -> A: Hello
+A -> B: Forward
+B --> A: Response
+A --> User: Reply
+@enduml

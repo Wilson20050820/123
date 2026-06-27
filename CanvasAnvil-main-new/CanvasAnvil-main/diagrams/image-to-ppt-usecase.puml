@@ -1,0 +1,35 @@
+@startuml Image_to_PPT_Usecase
+
+skinparam backgroundColor #FEFEFE
+skinparam actorStyle awesome
+skinparam usecaseStyle rounded
+
+left to right direction
+
+actor User as "用户"
+
+rectangle "PPT工作空间" as Workspace {
+  usecase "上传PDF文件" as UC1
+  usecase "解析PDF页面" as UC2
+  usecase "创建图片幻灯片" as UC3
+  usecase "导出普通PPTX" as UC4
+  usecase "导出可编辑PPTX" as UC5
+  usecase "查看转化进度" as UC6
+  usecase "重试失败幻灯片" as UC7
+}
+
+User --> UC1 : 选择文件
+User --> UC4 : 点击导出
+User --> UC5 : 点击导出(可编辑)
+User --> UC6 : 查看
+User --> UC7 : 重试
+
+UC1 --> UC2 : 开始解析
+UC2 --> UC3 : 创建幻灯片
+UC5 --> UC3 : OCR识别
+
+note right of UC1 : 支持PDF格式\n最大50MB\n最多100页
+note right of UC5 : 包含OCR文字识别\n和无文字底图生成
+note bottom of Workspace : 图片PPT转化功能模块
+
+@enduml

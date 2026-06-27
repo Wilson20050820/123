@@ -1,0 +1,72 @@
+@startuml Image_to_PPT_Class
+
+skinparam backgroundColor #FEFEFE
+skinparam classAttributeIconSize 0
+
+class SlideData {
+  - id: string
+  - title: string
+  - content: string[]
+  - description: string
+}
+
+class PptPage {
+  - id: string
+  - title: string
+  - content: string[]
+  - description: string
+  - note: string
+  - layout: string
+}
+
+class PptTextBlock {
+  - id: string
+  - role: string
+  - text: string
+  - x: number
+  - y: number
+  - w: number
+  - h: number
+  - style: TextStyle
+}
+
+class TextStyle {
+  - fontFamily: string
+  - fontSize: number
+  - fontWeight: number
+  - color: string
+  - align: string
+  - lineHeight: number
+}
+
+class SlideVersion {
+  - id: string
+  - slideId: string
+  - imageUrl: string
+  - type: string
+  - label: string
+}
+
+class ImageTransformState {
+  - imageTransformFile: File
+  - imageTransformFailures: Record<string, string>
+  - creationStep: string
+  - progress: Progress
+}
+
+class Progress {
+  - current: number
+  - total: number
+  - message: string
+}
+
+SlideData "1" -- "1..*" SlideVersion : has >
+PptPage "1" -- "0..*" PptTextBlock : contains >
+ImageTransformState "1" -- "*" SlideData : manages >
+
+note left of SlideData : 幻灯片基础数据
+note left of PptTextBlock : OCR识别的文本块
+note right of SlideVersion : 幻灯片版本管理
+note right of ImageTransformState : 转化功能状态
+
+@enduml

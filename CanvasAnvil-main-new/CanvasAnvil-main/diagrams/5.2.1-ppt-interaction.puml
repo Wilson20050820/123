@@ -1,0 +1,27 @@
+@startuml PPT_Interaction
+
+actor User
+participant UI
+participant Service
+participant Gateway
+participant AI
+
+User -> UI: Input topic
+UI -> Service: generateOutline()
+Service -> Gateway: generateText()
+Gateway -> AI: POST /chat/completions
+AI --> Gateway: Response
+Gateway --> Service: Outline
+Service --> UI: SlideData[]
+UI -> User: Show slides
+
+User -> UI: Generate Images
+UI -> Service: generateImages()
+Service -> Gateway: generateImage()
+Gateway -> AI: POST /images/generations
+AI --> Gateway: Image URLs
+Gateway --> Service: URLs
+Service --> UI: Update slides
+UI -> User: Show images
+
+@enduml

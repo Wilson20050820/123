@@ -1,0 +1,7 @@
+@startuml
+node G
+node W
+node S
+G --> W
+W --> S
+@enduml

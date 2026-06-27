@@ -1,0 +1,47 @@
+@startuml Module_Integration
+
+skinparam backgroundColor #FEFEFE
+skinparam componentStyle rectangle
+skinparam linetype ortho
+
+package "PPT工作空间" as PPT {
+  component "输入面板" as Input
+  component "幻灯片列表" as Slides
+  component "导出面板" as Export
+}
+
+package "新增模块" as New {
+  component "图片转化服务" as IT
+  component "PDF解析器" as Parser
+  component "文本提取器" as Extractor
+}
+
+package "共享服务" as Shared {
+  component "PPT服务" as Service
+  component "AI网关" as Gateway
+  component "状态管理" as Store
+}
+
+package "外部服务" as External {
+  component "OpenAI Vision API" as Vision
+  component "文件存储" as Storage
+}
+
+' 上传转化流程
+Input --> IT : 1.选择PDF
+IT --> Parser : 2.解析PDF
+Parser --> Storage : 3.存储图片
+Parser --> Service : 4.创建幻灯片
+Service --> Store : 5.更新状态
+Store --> Slides : 6.刷新列表
+
+' 导出流程
+Export --> Extractor : 7.提取文本
+Extractor --> Gateway : 8.调用API
+Gateway --> Vision : 9.OCR请求
+Vision --> Gateway : 10.返回文本
+Gateway --> Extractor : 11.文本数据
+Extractor --> Service : 12.构建页面
+Service --> Export : 13.导出PPTX
+
+@enduml

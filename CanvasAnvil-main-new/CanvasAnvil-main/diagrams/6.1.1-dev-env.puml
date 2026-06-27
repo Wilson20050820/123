@@ -1,0 +1,11 @@
+@startuml
+rectangle D
+rectangle M
+rectangle P
+rectangle B
+cloud A
+M --> A
+P --> A
+B --> M
+B --> P
+@enduml

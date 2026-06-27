@@ -1,0 +1,40 @@
+@startuml 系统架构总览
+
+rectangle "客户端浏览器" {
+    rectangle "Portal Page" as portal #lightblue
+    rectangle "Workspace Router" as router
+    
+    rectangle "工作空间" as workspaces {
+        rectangle "Flow" as flow
+        rectangle "CAD" as cad
+        rectangle "PPT" as ppt
+        rectangle "Poster" as poster
+        rectangle "Product" as product
+    }
+}
+
+rectangle "服务器层" {
+    rectangle "Vite Dev Server" as vite
+    
+    rectangle "Local API Plugin" as api_plugin {
+        note right: /api/chat\n/api/ppt-ai\n/api/config\n/api/log-*
+    }
+    
+    rectangle "AI Gateway Service" as gateway
+}
+
+cloud "AI Services" as ai
+
+portal --> router
+router --> flow
+router --> cad
+router --> ppt
+router --> poster
+router --> product
+
+workspaces --> vite
+vite --> api_plugin
+api_plugin --> gateway
+gateway --> ai
+
+@enduml

@@ -1,0 +1,30 @@
+@startuml Image_to_PPT_State
+
+skinparam backgroundColor #FEFEFE
+
+[*] --> idle : 页面加载
+idle --> selecting : 点击选择文件
+selecting --> selected : 文件选择完成
+selected --> parsing : 点击开始转化
+parsing --> generating : PDF解析完成
+generating --> done : 所有幻灯片成功
+generating --> failed : 存在失败项
+failed --> generating : 点击重试
+done --> exporting : 点击导出
+exporting --> exported : 导出完成
+exported --> idle : 返回
+failed --> idle : 重置
+
+note right of idle : 空闲状态\n等待用户操作
+note right of parsing : 解析PDF文件\n提取页面图片
+note right of generating : 并发创建\n幻灯片版本
+note right of failed : 显示失败列表\n提供重试按钮
+note right of exporting : 执行OCR识别\n生成可编辑PPTX
+
+state generating {
+  [*] --> base
+  base --> textless : 基础版本完成
+  textless --> [*] : 文字层完成
+}
+
+@enduml

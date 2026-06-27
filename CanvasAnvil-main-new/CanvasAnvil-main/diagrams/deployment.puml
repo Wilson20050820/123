@@ -1,0 +1,38 @@
+@startuml Deployment_Diagram
+
+skinparam backgroundColor #FEFEFE
+skinparam handwritten false
+
+node "Client Browser" as Client {
+  [CanvasAnvil Web App]
+  [PPT Editor (Embedded)]
+}
+
+node "Server" as Server {
+  [Vite Dev Server]
+  [API Router]
+  [AI Gateway]
+}
+
+cloud "External Services" as External {
+  [OpenAI API]
+  [Anthropic API]
+  [Google Gemini]
+}
+
+database "Browser Storage" as Storage {
+  [IndexedDB]
+  [LocalStorage]
+}
+
+[CanvasAnvil Web App] --> [Vite Dev Server]
+[Vite Dev Server] --> [API Router]
+[API Router] --> [AI Gateway]
+[AI Gateway] --> [OpenAI API]
+[AI Gateway] --> [Anthropic API]
+[AI Gateway] --> [Google Gemini]
+[CanvasAnvil Web App] --> [IndexedDB]
+[CanvasAnvil Web App] --> [LocalStorage]
+[PPT Editor (Embedded)] --> [CanvasAnvil Web App]
+
+@enduml

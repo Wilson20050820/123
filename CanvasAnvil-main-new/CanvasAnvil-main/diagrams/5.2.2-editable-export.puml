@@ -1,0 +1,12 @@
+@startuml
+actor User
+participant U
+participant S
+participant V
+User -> U: Extract
+U -> S: extractBlocks()
+S -> V: generateVision()
+V --> S: Result
+S --> U: TextBlocks
+U --> User: Show
+@enduml
